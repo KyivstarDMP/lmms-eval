@@ -162,6 +162,9 @@ cc_ocr_v2 = [
     "lxml>=4.9.0",
     "scipy",
 ]
+ocrbench_v2 = [
+    "Polygon3",
+]
 olmocr_bench = [
     "beautifulsoup4",
     "lxml",
