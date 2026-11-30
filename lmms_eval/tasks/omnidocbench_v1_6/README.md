@@ -40,9 +40,18 @@ it. The full official metric file is saved next to the results as
   (`func_timeout`). A thread interrupted while it holds the logging lock leaves
   it locked, and the evaluator hangs. `_match_timeout.py` runs the matching in
   a forked child and kills the child instead.
+- **One worker per stage** instead of 13. The matching timeout counts wall-clock
+  time and pages run slower side by side: with 13 workers 12 pages of a
+  1,355-page run fell back instead of 2, which changes their scores. A full run
+  scores in about half an hour on CPU.
 - **Matching timeouts.** A page whose matching exceeds 420 s is scored by the
   evaluator's fallback matcher, so a slow or loaded machine can change a few
   pages. `omnidocbench_match_fallback_pages` reports how many.
+
+Run this way, the scores equal those of the official package in its own
+environment (Python 3.10, its pinned dependencies, one worker): every per-page
+edit distance is identical on 1,651 real model outputs, and aggregated TEDS
+differs by at most 6e-5.
 
 ## Installation
 

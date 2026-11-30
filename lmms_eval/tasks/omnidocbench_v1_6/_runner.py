@@ -13,17 +13,19 @@ import sys
 from _official.core.metrics import get_full_labels_results, get_page_split
 from _official.core.registry import DATASET_REGISTRY, METRIC_REGISTRY, load_default_registrations
 
-# configs/end2end.yaml of the official repository, without CDM.
+# configs/end2end.yaml of the official repository, without CDM and with one worker per stage instead of 13:
+# the matching timeout counts wall-clock time, and side by side more pages hit it and change their scores.
+WORKERS = 1
 METRICS = {
     "text_block": {"metric": ["Edit_dist"]},
     "display_formula": {"metric": ["Edit_dist"]},
-    "table": {"metric": ["TEDS", "Edit_dist"], "teds_workers": 13},
+    "table": {"metric": ["TEDS", "Edit_dist"], "teds_workers": WORKERS},
     "reading_order": {"metric": ["Edit_dist"]},
 }
 DATASET = {
     "dataset_name": "end2end_dataset",
     "match_method": "quick_match",
-    "match_workers": 13,
+    "match_workers": WORKERS,
     "quick_match_truncated_timeout_sec": 300,
     "match_timeout_sec": 420,
     "timeout_fallback_max_chunk_span": 10,
