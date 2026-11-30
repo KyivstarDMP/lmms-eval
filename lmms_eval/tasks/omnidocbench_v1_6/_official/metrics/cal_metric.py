@@ -18,8 +18,17 @@ from tqdm import tqdm
 from _official.core.preprocess import strip_formula_tags
 from _official.core.registry import METRIC_REGISTRY
 from _official.runtime.concurrency import resolve_cdm_workers, resolve_teds_workers
-from .cdm.modules.texlive_env import describe_tex_runtime
-from .cdm_metric import CDM
+
+
+def describe_tex_runtime():
+    raise RuntimeError("CDM is not vendored with this lmms-eval task; use the official OmniDocBench evaluator for it")
+
+
+class CDM:
+    def __init__(self, *args, **kwargs):
+        describe_tex_runtime()
+
+
 from .table_metric import TEDS
 
 

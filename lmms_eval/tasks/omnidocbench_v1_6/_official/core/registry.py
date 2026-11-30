@@ -32,7 +32,6 @@ def load_default_registrations():
     # Import side-effect modules once so decorator-based registrations are populated.
     import _official.dataset  # noqa: F401
     import _official.metrics  # noqa: F401
-    import _official.core.pipeline_eval  # noqa: F401
 
 
 def describe_registries():
