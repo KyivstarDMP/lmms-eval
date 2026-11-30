@@ -16,7 +16,9 @@ The copy differs from the original only in:
   the run report it builds depends on the CDM runtime. `_runner.py` repeats that
   file's evaluation loop;
 - `metrics/cal_metric.py`, `core/matching/match_quick.py`: the module-level
-  `import evaluate` is moved into the BLEU and METEOR metrics, its only users.
+  `import evaluate` is moved into the BLEU and METEOR metrics, its only users;
+- `dataset/end2end_dataset.py`: `func_timeout` is imported from
+  `_match_timeout.py` instead of the `func_timeout` package.
 
 Not copied: `metrics/cdm/`, `metrics/cdm_metric.py`, `core/pipeline.py`,
 `core/pipeline_eval.py`, `runtime/eval_report.py`, `cli.py`.

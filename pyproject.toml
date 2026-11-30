@@ -163,7 +163,6 @@ ocrbench_v2 = [
 ]
 omnidocbench = [
     "beautifulsoup4",
-    "func-timeout",
     "matplotlib",
     "pylatexenc==2.10",
 ]

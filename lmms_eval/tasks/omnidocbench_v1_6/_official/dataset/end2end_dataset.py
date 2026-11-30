@@ -36,7 +36,7 @@ from _official.dataset.table_dataset import RecognitionTableDataset
 from _official.runtime.concurrency import resolve_match_workers
 import Levenshtein
 from tqdm import tqdm
-from func_timeout import FunctionTimedOut, func_timeout
+from _match_timeout import FunctionTimedOut, func_timeout
 from loguru import logger
 import sys
 import traceback

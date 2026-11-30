@@ -35,6 +35,11 @@ it. The full official metric file is saved next to the results as
   whose fork hooks refuse concurrent forks; the evaluator forks a child per
   formula and per table, records a refused fork as a score of 0 and does not
   fail.
+- **Page matching is timed out by killing a process.** The official code stops
+  a page's matching after 420 s by raising an exception inside its thread
+  (`func_timeout`). A thread interrupted while it holds the logging lock leaves
+  it locked, and the evaluator hangs. `_match_timeout.py` runs the matching in
+  a forked child and kills the child instead.
 - **Matching timeouts.** A page whose matching exceeds 420 s is scored by the
   evaluator's fallback matcher, so a slow or loaded machine can change a few
   pages. `omnidocbench_match_fallback_pages` reports how many.

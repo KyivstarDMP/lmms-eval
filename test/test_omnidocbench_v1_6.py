@@ -1,14 +1,17 @@
 import json
 import subprocess
 import sys
+import time
 
 import pytest
 
-pytest.importorskip("func_timeout")
 pytest.importorskip("pylatexenc")
 pytest.importorskip("bs4")
 
 from lmms_eval.tasks.omnidocbench_v1_6 import scoring, utils  # noqa: E402
+
+sys.path.insert(0, str(scoring.RUNNER.parent))
+from _match_timeout import FunctionTimedOut, func_timeout  # noqa: E402
 
 OFFICIAL = {
     "text_block": {"page": {"Edit_dist": {"ALL": 0.2, "language: english": 0.1, "language: simplified_chinese": 0.3}}},
@@ -78,3 +81,13 @@ def test_the_vendored_evaluator_scores_an_exact_and_a_wrong_page(tmp_path):
     per_page = json.loads((tmp_path / "result" / "lmms_eval_text_block_per_page_edit.json").read_text())
     assert per_page["exact.png"] == 0
     assert per_page["wrong.png"] > 0.8
+
+
+def test_matching_timeout_returns_raises_and_times_out():
+    assert func_timeout(30, sorted, args=([3, 1, 2],)) == [1, 2, 3]
+    with pytest.raises(RuntimeError, match="ZeroDivisionError"):
+        func_timeout(30, divmod, args=(1, 0))
+    start = time.monotonic()
+    with pytest.raises(FunctionTimedOut):
+        func_timeout(0.5, time.sleep, args=(60,))
+    assert time.monotonic() - start < 10
