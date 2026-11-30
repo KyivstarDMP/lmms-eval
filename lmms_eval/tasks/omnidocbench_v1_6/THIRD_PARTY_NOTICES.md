@@ -19,5 +19,8 @@ The copy differs from the original only in:
 Not copied: `metrics/cdm/`, `metrics/cdm_metric.py`, `core/pipeline.py`,
 `core/pipeline_eval.py`, `runtime/eval_report.py`, `cli.py`.
 
+`prompt.txt` is the prompt of `tools/model_infer/gemini3_flash_img2md.py` of the
+same commit.
+
 The table metric in `_official/metrics/table_metric.py` derives from IBM's
 PubTabNet TEDS implementation (Apache-2.0) and keeps its header.

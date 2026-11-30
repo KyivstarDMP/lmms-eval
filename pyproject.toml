@@ -161,6 +161,12 @@ extractbench = [
 ocrbench_v2 = [
     "Polygon3",
 ]
+omnidocbench = [
+    "beautifulsoup4",
+    "func-timeout",
+    "matplotlib",
+    "pylatexenc==2.10",
+]
 olmocr_bench = [
     "beautifulsoup4",
     "lxml",

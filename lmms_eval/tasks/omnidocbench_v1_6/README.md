@@ -1,0 +1,43 @@
+# OmniDocBench v1.6
+
+End-to-end document parsing on the 1,651 pages of
+[OmniDocBench v1.6](https://github.com/opendatalab/OmniDocBench): the model
+converts a page image to Markdown, and the official evaluator matches its blocks
+to the annotation and scores text, display formulas, tables and reading order.
+
+The evaluator is not reimplemented. `_official/` is a copy of the official
+package at a pinned commit (see `THIRD_PARTY_NOTICES.md`), and `_runner.py` runs
+its end-to-end pipeline with the official `configs/end2end.yaml` settings.
+
+## Metrics
+
+| Metric                              | Meaning                                                  |
+| ----------------------------------- | -------------------------------------------------------- |
+| `omnidocbench_edit`                 | mean of the four edit distances below (lower is better)  |
+| `omnidocbench_text_edit`            | text blocks, normalized edit distance, page average      |
+| `omnidocbench_formula_edit`         | display formulas                                         |
+| `omnidocbench_table_edit`           | tables                                                   |
+| `omnidocbench_reading_order_edit`   | reading order                                            |
+| `omnidocbench_text_edit_en` / `_zh` | text blocks on English / Simplified Chinese pages        |
+| `omnidocbench_table_teds`           | table TEDS (higher is better)                            |
+| `omnidocbench_match_fallback_pages` | pages whose matching hit the evaluator's timeout         |
+
+Formula CDM, and therefore the leaderboard's `Overall`, is not computed: CDM
+renders formulas with TeX Live and ImageMagick. Use the official evaluator for
+it. The full official metric file is saved next to the results as
+`omnidocbench_v1_6_official_metrics.json`.
+
+## How the evaluator is run
+
+- **In its own process, as a script.** `_runner.py` does not import lmms-eval:
+  the evaluator writes under `./result` of its working directory, starts worker
+  pools and forks a child per formula and per table.
+- **Matching timeouts.** A page whose matching exceeds 420 s is scored by the
+  evaluator's fallback matcher, so a slow or loaded machine can change a few
+  pages. `omnidocbench_match_fallback_pages` reports how many.
+
+## Installation
+
+```bash
+pip install "lmms-eval[omnidocbench]"
+```

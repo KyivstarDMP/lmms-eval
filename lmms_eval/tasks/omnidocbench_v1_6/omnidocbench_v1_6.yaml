@@ -1,0 +1,49 @@
+dataset_path: opendatalab/OmniDocBench
+dataset_kwargs:
+  token: True
+  revision: aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec
+  data_files:
+    test: OmniDocBench.json
+task: omnidocbench_v1_6
+test_split: test
+output_type: generate_until
+process_docs: !function utils.omnidocbench_process_docs
+doc_to_visual: !function utils.omnidocbench_doc_to_visual
+doc_to_text: !function utils.omnidocbench_doc_to_text
+doc_to_target: image_path
+generation_kwargs:
+  max_new_tokens: 16384
+  temperature: 0
+  do_sample: false
+  until: []
+process_results: !function utils.omnidocbench_process_results
+metric_list:
+  - metric: omnidocbench_edit
+    aggregation: !function utils.omnidocbench_aggregate_edit
+    higher_is_better: false
+  - metric: omnidocbench_text_edit
+    aggregation: !function utils.omnidocbench_aggregate_text_edit
+    higher_is_better: false
+  - metric: omnidocbench_formula_edit
+    aggregation: !function utils.omnidocbench_aggregate_formula_edit
+    higher_is_better: false
+  - metric: omnidocbench_table_edit
+    aggregation: !function utils.omnidocbench_aggregate_table_edit
+    higher_is_better: false
+  - metric: omnidocbench_reading_order_edit
+    aggregation: !function utils.omnidocbench_aggregate_reading_order_edit
+    higher_is_better: false
+  - metric: omnidocbench_text_edit_en
+    aggregation: !function utils.omnidocbench_aggregate_text_edit_en
+    higher_is_better: false
+  - metric: omnidocbench_text_edit_zh
+    aggregation: !function utils.omnidocbench_aggregate_text_edit_zh
+    higher_is_better: false
+  - metric: omnidocbench_table_teds
+    aggregation: !function utils.omnidocbench_aggregate_table_teds
+    higher_is_better: true
+  - metric: omnidocbench_match_fallback_pages
+    aggregation: !function utils.omnidocbench_aggregate_match_fallback_pages
+    higher_is_better: false
+metadata:
+  - version: 1.0
