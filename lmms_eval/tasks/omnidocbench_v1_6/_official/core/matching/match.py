@@ -3,13 +3,13 @@ import Levenshtein
 import numpy as np
 import re
 import sys
-from src.core.preprocess.data_preprocess import (
+from _official.core.preprocess.data_preprocess import (
     normalized_formula,
     normalized_html_table,
     normalized_text,
     textblock_with_norm_formula,
 )
-from src.core.preprocess.table_postprocess import table_to_text_lines
+from _official.core.preprocess.table_postprocess import table_to_text_lines
 from copy import deepcopy
 from loguru import logger
 

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
 import numpy as np
 from scipy.optimize import linear_sum_assignment
-from src.core.matching import (
+from _official.core.matching import (
     get_gt_pred_lines,
     match_gt2pred_no_split,
     match_gt2pred_quick,
@@ -18,7 +18,7 @@ from src.core.matching import (
     split_equation_arrays,
     split_gt_equation_arrays,
 )
-from src.core.preprocess import (
+from _official.core.preprocess import (
     _sanitize_formula_candidate,
     build_matrix_cdm_variants,
     formula_to_text,
@@ -31,9 +31,9 @@ from src.core.preprocess import (
     textblock2unicode,
     textblock_with_norm_formula,
 )
-from src.core.registry import DATASET_REGISTRY
-from src.dataset.table_dataset import RecognitionTableDataset
-from src.runtime.concurrency import resolve_match_workers
+from _official.core.registry import DATASET_REGISTRY
+from _official.dataset.table_dataset import RecognitionTableDataset
+from _official.runtime.concurrency import resolve_match_workers
 import Levenshtein
 from tqdm import tqdm
 from func_timeout import FunctionTimedOut, func_timeout

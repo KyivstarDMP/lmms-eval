@@ -5,7 +5,7 @@ from collections import defaultdict
 import pandas as pd
 from tabulate import tabulate
 
-from src.metrics.cal_metric import (
+from _official.metrics.cal_metric import (
     call_BLEU,
     call_CDM,
     call_Edit_dist,

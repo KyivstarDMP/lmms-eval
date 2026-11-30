@@ -15,9 +15,9 @@ import evaluate
 import pandas as pd
 from tqdm import tqdm
 
-from src.core.preprocess import strip_formula_tags
-from src.core.registry import METRIC_REGISTRY
-from src.runtime.concurrency import resolve_cdm_workers, resolve_teds_workers
+from _official.core.preprocess import strip_formula_tags
+from _official.core.registry import METRIC_REGISTRY
+from _official.runtime.concurrency import resolve_cdm_workers, resolve_teds_workers
 from .cdm.modules.texlive_env import describe_tex_runtime
 from .cdm_metric import CDM
 from .table_metric import TEDS

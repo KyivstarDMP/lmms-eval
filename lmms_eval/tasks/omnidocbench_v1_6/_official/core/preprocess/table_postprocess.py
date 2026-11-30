@@ -6,8 +6,8 @@ import uuid
 
 from bs4 import BeautifulSoup
 
-from src.core.preprocess.data_preprocess import normalize_table_cell_text
-from src.core.preprocess.text_postprocess import text_post_process
+from _official.core.preprocess.data_preprocess import normalize_table_cell_text
+from _official.core.preprocess.text_postprocess import text_post_process
 
 
 def _normalize_table_dom(html_content):

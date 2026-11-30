@@ -4,8 +4,8 @@ import shutil
 
 from tqdm import tqdm
 
-from src.core.preprocess import normalized_table
-from src.core.registry import DATASET_REGISTRY
+from _official.core.preprocess import normalized_table
+from _official.core.registry import DATASET_REGISTRY
 
 
 @DATASET_REGISTRY.register("recogition_table_dataset")

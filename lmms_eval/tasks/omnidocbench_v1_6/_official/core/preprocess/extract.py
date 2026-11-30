@@ -3,15 +3,15 @@ import os
 import json
 import copy
 #from  modules.table_utils import convert_markdown_to_html #end
-from src.core.preprocess.table_utils import convert_markdown_to_html
+from _official.core.preprocess.table_utils import convert_markdown_to_html
 import re
 import unicodedata
 from bs4 import BeautifulSoup
 from pylatexenc.latexencode import unicode_to_latex
-from src.core.preprocess.text_postprocess import safe_latex_to_text
+from _official.core.preprocess.text_postprocess import safe_latex_to_text
 from pylatexenc.latexwalker import LatexWalker, LatexEnvironmentNode, LatexCharsNode, LatexGroupNode, LatexMacroNode, LatexSpecialsNode
 from collections import defaultdict
-from src.core.preprocess.data_preprocess import (
+from _official.core.preprocess.data_preprocess import (
     normalized_latex_table,
     remove_markdown_fences,
     replace_repeated_chars,

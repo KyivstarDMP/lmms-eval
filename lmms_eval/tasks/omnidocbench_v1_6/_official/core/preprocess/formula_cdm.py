@@ -1,6 +1,6 @@
 import re
 
-from src.core.preprocess.data_preprocess import strip_formula_delimiters, strip_formula_tags
+from _official.core.preprocess.data_preprocess import strip_formula_delimiters, strip_formula_tags
 
 
 _MATRIX_ENV_NAMES = (

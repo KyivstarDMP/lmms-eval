@@ -9,7 +9,7 @@ import unicodedata
 
 from bs4 import BeautifulSoup, NavigableString
 
-from src.core.preprocess.text_postprocess import likely_bad_latex, safe_latex_to_text
+from _official.core.preprocess.text_postprocess import likely_bad_latex, safe_latex_to_text
 
 def remove_markdown_fences(content):
     content = re.sub(r'^```markdown\n?', '', content, flags=re.MULTILINE)

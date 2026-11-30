@@ -3,7 +3,7 @@ from scipy.optimize import linear_sum_assignment
 import Levenshtein
 from collections import defaultdict
 import copy
-from src.core.matching.match import (
+from _official.core.matching.match import (
     compute_edit_distance_matrix_new,
     get_gt_pred_lines,
     get_pred_category_type,
@@ -18,7 +18,7 @@ import re
 import time
 from copy import deepcopy
 from typing import List, Dict, Any
-from src.core.preprocess.data_preprocess import strip_formula_delimiters, strip_formula_tags
+from _official.core.preprocess.data_preprocess import strip_formula_delimiters, strip_formula_tags
 from loguru import logger
 
 MAX_TRUNCATED_PRED_MERGE = 160
