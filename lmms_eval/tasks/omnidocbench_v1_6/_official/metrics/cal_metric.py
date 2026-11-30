@@ -11,7 +11,6 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 
 import Levenshtein
-import evaluate
 import pandas as pd
 from tqdm import tqdm
 
@@ -335,6 +334,8 @@ class call_BLEU():
                 pred = sample['norm_pred'] if sample.get('norm_pred') else sample['pred']
                 predictions.append(gt)
                 references.append(pred)
+            import evaluate
+
             bleu = evaluate.load("bleu", keep_in_memory=True, experiment_id=random.randint(1, 1e8))
             bleu_results = bleu.compute(predictions=predictions, references=references)
             result[group_name] = bleu_results["bleu"]
@@ -358,6 +359,8 @@ class call_METEOR():
                 pred = sample['norm_pred'] if sample.get('norm_pred') else sample['pred']
                 predictions.append(gt)
                 references.append(pred)
+            import evaluate
+
             meteor = evaluate.load('meteor', keep_in_memory=True, experiment_id=random.randint(1, 1e8))
             meteor_results = meteor.compute(predictions=predictions, references=references)
             result[group_name] = meteor_results['meteor']

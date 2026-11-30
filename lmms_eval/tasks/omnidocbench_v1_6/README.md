@@ -29,9 +29,12 @@ it. The full official metric file is saved next to the results as
 
 ## How the evaluator is run
 
-- **In its own process, as a script.** `_runner.py` does not import lmms-eval:
-  the evaluator writes under `./result` of its working directory, starts worker
-  pools and forks a child per formula and per table.
+- **In its own process, as a script, without `filelock`.** `_runner.py` does not
+  import lmms-eval, and the vendored code imports the `evaluate` package only
+  inside BLEU and METEOR, which are not computed. `evaluate` loads `filelock`,
+  whose fork hooks refuse concurrent forks; the evaluator forks a child per
+  formula and per table, records a refused fork as a score of 0 and does not
+  fail.
 - **Matching timeouts.** A page whose matching exceeds 420 s is scored by the
   evaluator's fallback matcher, so a slow or loaded machine can change a few
   pages. `omnidocbench_match_fallback_pages` reports how many.

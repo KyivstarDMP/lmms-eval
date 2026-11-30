@@ -73,6 +73,7 @@ def test_the_vendored_evaluator_scores_an_exact_and_a_wrong_page(tmp_path):
     command += ["--predictions", str(tmp_path / "predictions"), "--output", str(tmp_path / "metrics.json")]
     completed = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
     assert completed.returncode == 0, completed.stderr[-2000:]
+    assert "unsafe while filelock" not in completed.stdout + completed.stderr
 
     per_page = json.loads((tmp_path / "result" / "lmms_eval_text_block_per_page_edit.json").read_text())
     assert per_page["exact.png"] == 0

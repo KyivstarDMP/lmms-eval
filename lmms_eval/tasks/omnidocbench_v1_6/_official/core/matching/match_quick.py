@@ -10,7 +10,6 @@ from _official.core.matching.match import (
     match_gt2pred_timeout_safe,
 )
 import numpy as np
-import evaluate
 from collections import Counter
 from Levenshtein import distance as Levenshtein_distance
 

@@ -8,6 +8,7 @@ starts worker pools, and forks a child per formula and per table. The loop below
 import argparse
 import json
 import os
+import sys
 
 from _official.core.metrics import get_full_labels_results, get_page_split
 from _official.core.registry import DATASET_REGISTRY, METRIC_REGISTRY, load_default_registrations
@@ -68,5 +69,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     metrics = evaluate(args.ground_truth, args.predictions)
+    # filelock's fork hooks refuse concurrent forks, and the evaluator records a refused fork as a score of 0.
+    assert "filelock" not in sys.modules, "filelock was imported into the evaluator process"
     with open(args.output, "w", encoding="utf-8") as handle:
         json.dump(metrics, handle, ensure_ascii=False)
