@@ -559,14 +559,16 @@ class MathTest(BasePDFTest):
         # But, to speed things up, since rendering equations is hard, we sort the equations on the page
         # by fuzzy similarity to the hypothesis
         equations.sort(key=lambda x: -fuzz.ratio(x, self.math))
-        for hypothesis in equations:
-            hypothesis_render = render_equation(hypothesis)
+        # Rendered a batch at a time on the browser workers; compared in the same order as the official loop.
+        from ._math import RENDER_WORKERS, render_equations
 
-            if not hypothesis_render:
-                continue
+        for start in range(0, len(equations), RENDER_WORKERS):
+            for hypothesis_render in render_equations(equations[start : start + RENDER_WORKERS]):
+                if not hypothesis_render:
+                    continue
 
-            if compare_rendered_equations(self.reference_render, hypothesis_render):
-                return True, ""
+                if compare_rendered_equations(self.reference_render, hypothesis_render):
+                    return True, ""
 
         # self.reference_render.save(f"maths/{self.id}_ref.png", format="PNG")
         # best_match_render.save(f"maths/{self.id}_hyp.png", format="PNG")

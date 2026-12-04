@@ -29,6 +29,12 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 _worker = threading.local()
 
+# Browser workers that render equations; each owns one Chromium. The official evaluator renders on up to 64 threads.
+RENDER_WORKERS = max(1, int(os.environ.get("OLMOCR_BENCH_RENDER_WORKERS", min(8, os.cpu_count() or 1))))
+
+_cache: OrderedDict = OrderedDict()
+_cache_lock = threading.Lock()
+
 
 def _close_browser(playwright, browser):
     try:
@@ -54,26 +60,30 @@ class _BrowserOwner:
 
 @lru_cache(maxsize=1)
 def _executor():
-    return ThreadPoolExecutor(max_workers=1, thread_name_prefix="olmocr-equations")
+    return ThreadPoolExecutor(max_workers=RENDER_WORKERS, thread_name_prefix="olmocr-equations")
 
 
 def _render_in_worker(equation, bg_color, text_color, font_size, use_cache, debug_dom):
+    key = (equation, bg_color, text_color, font_size)
+    if use_cache:
+        with _cache_lock:
+            if key in _cache:
+                _cache.move_to_end(key)
+                return _cache[key]
+
     if not hasattr(_worker, "owner"):
         _worker.owner = _BrowserOwner()
-        _worker.cache = OrderedDict()
-    key = (equation, bg_color, text_color, font_size)
-    if use_cache and key in _worker.cache:
-        _worker.cache.move_to_end(key)
-        return _worker.cache[key]
     context = _worker.owner.browser.new_context(viewport={"width": 800, "height": 400})
     try:
         rendered = _do_render(context, equation, bg_color, text_color, font_size, debug_dom)
     finally:
         context.close()
+
     if use_cache and rendered and not rendered.error:
-        _worker.cache[key] = rendered
-        if len(_worker.cache) > 4096:
-            _worker.cache.popitem(last=False)
+        with _cache_lock:
+            _cache[key] = rendered
+            if len(_cache) > 4096 * RENDER_WORKERS:
+                _cache.popitem(last=False)
     return rendered
 
 
@@ -91,6 +101,12 @@ def render_equation(equation, bg_color="white", text_color="black", font_size=24
         )
         .result()
     )
+
+
+def render_equations(equations):
+    """Render several equations at once, in the given order."""
+    futures = [_executor().submit(_render_in_worker, equation, "white", "black", 24, True, False) for equation in equations]
+    return [future.result() for future in futures]
 
 
 @dataclass(frozen=True)

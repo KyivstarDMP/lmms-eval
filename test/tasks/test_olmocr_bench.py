@@ -373,6 +373,14 @@ def test_math_test_evaluator_katex_suite(integration, ref_math: str, md_content:
     assert utils.run_single_pdf_test(test_obj, md_content) is expected
 
 
+def test_equations_render_in_order_on_several_workers(integration) -> None:
+    from lmms_eval.tasks.olmocr_bench import _math
+
+    equations = ["a+b", "x^2", r"\frac{1}{2}", "a+b", r"\sum_{i=1}^n i"] * 4
+    batch = _math.render_equations(equations)
+    assert [render.mathml for render in batch] == [_math.render_equation(equation).mathml for equation in equations]
+
+
 def test_baseline_test() -> None:
     baseline = {"id": "b1", "pdf": "p.pdf", "page": 1, "type": "baseline"}
     assert utils.run_single_pdf_test(baseline, "Valid English paragraph with 123 numbers.")
